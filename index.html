@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dress Edit</title>
+<meta name="description" content="Find the dress from the reel. Enter the code and open it on Amazon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b1733; --paper:#fbf3f5; --card:#ffffff; --muted:#6e5a75;
+  --rose:#b83a74; --rose-ink:#ffffff; --tag:#f0a93f; --tag-ink:#2b1733; --line:#ecd9e0;
+  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#f6e8ee; --paper:#1b0f20; --card:#2a1a31; --muted:#bba5c3; --rose:#e0679b; --rose-ink:#1b0f20; --line:#432a4b;}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.1rem}
+.notice{background:var(--ink);color:var(--paper);font-size:.82rem;text-align:center;padding:.5rem 1rem}
+header{padding:2.2rem 0 1.2rem}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.02;margin:0 0 .6rem;letter-spacing:-.01em}
+.tagline{margin:0;font-size:1.05rem;color:var(--muted);max-width:34rem}
+.search{margin:1.4rem 0 .4rem;display:flex;gap:.5rem}
+.search input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.85rem 1rem;border:2px solid var(--line);border-radius:.7rem;background:var(--card);color:var(--ink)}
+.search button{font:inherit;font-weight:500;padding:0 1rem;border:2px solid var(--line);border-radius:.7rem;background:transparent;color:var(--ink);cursor:pointer}
+.hint{margin:.3rem 0 0;font-size:.85rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;padding:1.2rem 0 2rem}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:1.4rem}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column}
+.card.hit{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose)}
+.photo{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#f6d3e0,#e6c2f0);display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{font-family:var(--display);font-size:2.4rem;color:#2b1733;opacity:.35}
+.tag{position:absolute;top:.7rem;left:.7rem;background:var(--tag);color:var(--tag-ink);font-family:var(--display);font-weight:700;font-size:1.15rem;padding:.3rem .7rem .3rem 1.5rem;border-radius:.3rem .7rem .7rem .3rem}
+.tag::before{content:"";position:absolute;left:.5rem;top:50%;width:.45rem;height:.45rem;margin-top:-.225rem;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.body{padding:.9rem .9rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.body h2{margin:0;font-family:var(--display);font-size:1.1rem;line-height:1.2}
+.body p{margin:0;font-size:.9rem;color:var(--muted);flex:1}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--rose);color:var(--rose-ink);padding:.7rem .8rem;border-radius:.6rem;margin-top:.5rem}
+.paid{font-size:.75rem;color:var(--muted);text-align:center}
+.empty{grid-column:1/-1;padding:2rem 0;text-align:center;color:var(--muted)}
+.empty button{font:inherit;margin-top:.8rem;padding:.6rem 1rem;border-radius:.6rem;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;font-size:.85rem;color:var(--muted)}
+footer p{margin:.3rem 0}
+footer a{color:var(--rose)}
+</style>
+</head>
+<body>
+
+<div class="notice">As an Amazon Associate I earn from qualifying purchases.</div>
+
+<header class="wrap">
+  <h1 id="siteName">The Dress Edit</h1>
+  <p class="tagline" id="tagline">Saw a dress in a reel? Enter its code and find it here.</p>
+  <form class="search" id="searchForm" role="search">
+    <input id="q" type="search" inputmode="text" autocomplete="off" placeholder="Reel code, like D12" aria-label="Search by reel code or dress name">
+    <button type="button" id="clear">Show all</button>
+  </form>
+  <p class="hint">The code is shown on the reel. You can also search by dress name.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<footer class="wrap">
+  <p>As an Amazon Associate I earn from qualifying purchases. Buttons marked &ldquo;Paid link&rdquo; are affiliate links: if you buy after tapping one, I may earn a commission at no extra cost to you.</p>
+  <p>Price, delivery and availability are shown on Amazon at the time you buy. Dress details here are my own notes.</p>
+  <p>Made by <a id="handleLink" href="#">@your_handle</a> on Instagram.</p>
+</footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+var CONFIG = {
+  SITE_NAME: "The Dress Edit",
+  TAGLINE: "Saw a dress in a reel? Enter its code and find it here.",
+  HANDLE: "your_handle",                 // your Instagram username, without @
+  SHEET_CSV_URL: ""                      // paste your published Google Sheet CSV link here
+};
+
+/* Sample dresses, shown until SHEET_CSV_URL is set.
+   Sheet columns must be: code, name, note, photo, link */
+var SAMPLE = [
+  {code:"D01", name:"Floral wrap midi", note:"Easy for brunch or a day out.", photo:"", link:"https://www.amazon.in/dp/EXAMPLEASIN1?tag=YOUR-TAG-21"},
+  {code:"D02", name:"Satin slip dress", note:"Dress it up with heels, or down with a denim jacket.", photo:"", link:"https://www.amazon.in/dp/EXAMPLEASIN2?tag=YOUR-TAG-21"},
+  {code:"D03", name:"Tiered cotton maxi", note:"Light and breezy for summer.", photo:"", link:"https://www.amazon.in/dp/EXAMPLEASIN3?tag=YOUR-TAG-21"}
+];
+/* ===================== */
+
+var ALLOWED_HOSTS = ["amazon.in","www.amazon.in","amzn.in","amzn.to","amazon.com","www.amazon.com"];
+var dresses = [];
+var grid = document.getElementById("grid");
+var q = document.getElementById("q");
+
+document.title = CONFIG.SITE_NAME;
+document.getElementById("siteName").textContent = CONFIG.SITE_NAME;
+document.getElementById("tagline").textContent = CONFIG.TAGLINE;
+var hl = document.getElementById("handleLink");
+hl.textContent = "@" + CONFIG.HANDLE;
+hl.href = "https://www.instagram.com/" + encodeURIComponent(CONFIG.HANDLE);
+
+/* Only real, tagged Amazon links get a button. Anything else is skipped. */
+function safeLink(u){
+  try{
+    var url = new URL(u);
+    if(url.protocol !== "https:") return "";
+    if(ALLOWED_HOSTS.indexOf(url.hostname) === -1) return "";
+    var isShort = url.hostname === "amzn.to" || url.hostname === "amzn.in";
+    if(!isShort && !url.searchParams.get("tag")) return "";
+    return url.href;
+  }catch(e){ return ""; }
+}
+function safeImg(u){
+  return /^(https:\/\/|\.?\/?[\w\-\/.]+\.(jpe?g|png|webp)$)/i.test(u || "") ? u : "";
+}
+
+function parseCSV(t){
+  var rows=[], r=[], c="", inQ=false, i, ch;
+  for(i=0;i<t.length;i++){
+    ch=t[i];
+    if(inQ){
+      if(ch==='"'){ if(t[i+1]==='"'){c+='"';i++;} else inQ=false; }
+      else c+=ch;
+    }else if(ch==='"'){ inQ=true; }
+    else if(ch===','){ r.push(c); c=""; }
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n')i++; r.push(c); rows.push(r); r=[]; c=""; }
+    else c+=ch;
+  }
+  if(c!==""||r.length){ r.push(c); rows.push(r); }
+  return rows;
+}
+function fromCSV(text){
+  var rows = parseCSV(text), head = (rows.shift()||[]).map(function(h){return h.trim().toLowerCase();});
+  return rows.map(function(row){
+    var o={}; head.forEach(function(h,i){ o[h]=(row[i]||"").trim(); }); return o;
+  }).filter(function(o){ return o.code && o.name; });
+}
+
+function render(list, hitCode){
+  grid.textContent = "";
+  if(!list.length){
+    var e=document.createElement("div"); e.className="empty";
+    e.appendChild(document.createTextNode("No dress matches that. Check the code on the reel and try again."));
+    e.appendChild(document.createElement("br"));
+    var b=document.createElement("button"); b.type="button"; b.textContent="Show all dresses";
+    b.addEventListener("click", showAll); e.appendChild(b); grid.appendChild(e); return;
+  }
+  list.forEach(function(d){
+    var link = safeLink(d.link), img = safeImg(d.photo);
+    var card=document.createElement("article"); card.className="card"; card.id=d.code;
+    if(hitCode && d.code.toLowerCase()===hitCode.toLowerCase()) card.classList.add("hit");
+
+    var ph=document.createElement("div"); ph.className="photo";
+    if(img){ var im=document.createElement("img"); im.src=img; im.alt=d.name; im.loading="lazy"; ph.appendChild(im); }
+    else { var s=document.createElement("span"); s.className="ph"; s.textContent=d.code; ph.appendChild(s); }
+    var tag=document.createElement("span"); tag.className="tag"; tag.textContent=d.code; ph.appendChild(tag);
+    card.appendChild(ph);
+
+    var body=document.createElement("div"); body.className="body";
+    var h=document.createElement("h2"); h.textContent=d.name; body.appendChild(h);
+    if(d.note){ var p=document.createElement("p"); p.textContent=d.note; body.appendChild(p); }
+    if(link){
+      var a=document.createElement("a"); a.className="btn"; a.href=link; a.target="_blank";
+      a.rel="sponsored noopener noreferrer"; a.textContent="View on Amazon"; body.appendChild(a);
+      var pd=document.createElement("span"); pd.className="paid"; pd.textContent="Paid link"; body.appendChild(pd);
+    }else{
+      var n=document.createElement("span"); n.className="paid"; n.textContent="Link coming soon"; body.appendChild(n);
+    }
+    card.appendChild(body); grid.appendChild(card);
+  });
+}
+
+function filter(term){
+  term=(term||"").trim().toLowerCase();
+  if(!term) return dresses;
+  return dresses.filter(function(d){
+    return d.code.toLowerCase()===term || d.code.toLowerCase().indexOf(term)===0 || d.name.toLowerCase().indexOf(term)!==-1;
+  });
+}
+function showAll(){ q.value=""; if(location.hash) history.replaceState(null,"",location.pathname+location.search); render(dresses); }
+
+function fromHash(){
+  var code = decodeURIComponent((location.hash||"").replace("#","")).trim();
+  if(code){ q.value=code; var m=filter(code); render(m, code); if(m.length===1){ var el=document.getElementById(m[0].code); if(el) el.scrollIntoView({block:"center"}); } }
+  else render(filter(q.value));
+}
+
+q.addEventListener("input", function(){ render(filter(q.value)); });
+document.getElementById("searchForm").addEventListener("submit", function(e){ e.preventDefault(); render(filter(q.value)); });
+document.getElementById("clear").addEventListener("click", showAll);
+window.addEventListener("hashchange", fromHash);
+
+function start(list){ dresses=list; fromHash(); }
+
+if(CONFIG.SHEET_CSV_URL){
+  fetch(CONFIG.SHEET_CSV_URL).then(function(r){ if(!r.ok) throw new Error("bad"); return r.text(); })
+    .then(function(t){ start(fromCSV(t)); })
+    .catch(function(){
+      grid.innerHTML=""; var e=document.createElement("div"); e.className="empty";
+      e.textContent="The dress list couldn\u2019t load. Refresh the page in a moment."; grid.appendChild(e);
+    });
+}else{ start(SAMPLE); }
+</script>
+</body>
+</html>
