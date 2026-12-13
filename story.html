@@ -10,47 +10,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1d0b13;--bg2:#3a1424;--ink:#f1e4e0;--mute:#b99ea3;--rose:#d98a98;--line:#5a2c3b;box-sizing:border-box;color-scheme:dark}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.75 "Newsreader",Georgia,serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--rose);z-index:9}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:12vh 7vw 8vh;background:radial-gradient(120% 80% at 50% 110%,var(--bg2),var(--bg) 65%)}
-.brand{font:500 .8rem/1 "Newsreader",serif;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);margin:0 0 1.6rem}
-.hero h1{font:italic 600 clamp(3rem,11vw,7.2rem)/.95 "Cormorant Garamond",Georgia,serif;margin:0 0 .35em;max-width:11ch;letter-spacing:-.01em}
-.hero p{margin:0;color:var(--mute);font-style:italic;max-width:26rem}
-.hero small{margin-top:2.4rem;color:var(--rose);font-size:.85rem}
-article{max-width:36rem;margin:0 auto;padding:4rem 1.4rem 3rem}
-article p{margin:0 0 1.15em}
-article p.f::first-letter{font:600 4.6em/.8 "Cormorant Garamond",serif;float:left;padding:.08em .1em 0 0;color:var(--rose)}
-article em{color:#f7d9d5}
-.note{padding-left:1.2em;border-left:2px solid var(--rose);font-style:italic}
-.edit{margin:3.2rem -1rem;padding:1.6rem 1rem 1.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.edit h2{font:italic 500 1.7rem/1.2 "Cormorant Garamond",serif;margin:0 0 1rem;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
-.card{color:inherit;text-decoration:none;display:block}
-.card .ph{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--mute);background:linear-gradient(160deg,#4a1a2d,#25101a) center/cover;border:1px solid var(--line)}
-.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line)}
-.card b{display:block;font:500 .95rem/1.3 "Newsreader",serif;margin:.55rem 0 .4rem}
-.card:hover b,.card:focus-visible b{color:var(--rose)}
-.card:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
-.hub{color:var(--rose)}
-.more{text-align:center;margin-top:2.2rem;font-size:.95rem}
-.fine{margin:1rem 0 0;font-size:.78rem;line-height:1.5;color:var(--mute)}
-.end{text-align:center;font:italic 600 1.7rem/1.35 "Cormorant Garamond",serif;margin:3rem 0 0}
-footer{max-width:36rem;margin:0 auto;padding:1rem 1.4rem 4rem;color:var(--mute);font-size:.8rem;text-align:center}
-@media(max-width:560px){body{font-size:18px}.grid{gap:.5rem}.card b{font-size:.8rem}.edit{margin-inline:-.4rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="shared.css">
 </head>
-<body>
+<body data-story="dress">
 <div id="bar"></div>
 <header class="hero">
 <div class="brand">Obsidian Tangled</div>
+<div class="chip" data-story-type></div>
 <h1>The Dress She Almost Didn’t Wear</h1>
 <p>She wore black to every wedding for twenty-nine years. Then she found one wine-red dress.</p>
 <small>A short romance · 10 minute read · <a class="hub" href="./">Shop the dresses at Obsidian Wardrobe</a></small>
+<figure class="cover"><img data-story-cover alt="Story cover"></figure>
 </header>
 <article>
 <p class="f">Ananya had one rule about weddings: arrive late, leave early, and never stand anywhere near the camera.</p>
@@ -85,7 +55,7 @@ footer{max-width:36rem;margin:0 auto;padding:1rem 1.4rem 4rem;color:var(--mute);
 <p>“He was wrong,” he said simply. “Some people are lamps. Some people can’t stand a bright room.” He looked at her. “I would sit in yours all night.”</p>
 <p>Her heart did something dangerous. His voice dropped whenever he leaned closer, and she had begun leaning closer on purpose.</p>
 
-<section class="edit" data-set="b" data-title="The back that was a dare"></section>
+<section class="edit" data-ads="mid" data-title="The back that was a dare"></section>
 
 <p>Then the sky opened.</p>
 <p>Guests fled for the stairs with shrieks and laughter, holding saris and dupattas over their heads. Ananya stayed exactly where she was, and so did he.</p>
@@ -117,32 +87,12 @@ footer{max-width:36rem;margin:0 auto;padding:1rem 1.4rem 4rem;color:var(--mute);
 <p>“Worth the wait,” said Kabir.</p>
 <p class="end">Some dresses don’t change who you are. They simply give you permission to walk in as her.</p>
 
-<section class="edit" data-set="c" data-title="Find your own wine-red night"></section>
+<section class="edit" data-ads="end" data-title="Find your own wine-red night"></section>
 <p class="more">Want to see more dresses from my reels? <a class="hub" href="./">Visit Obsidian Wardrobe</a>.</p>
 </article>
+<section class="others" id="more"></section>
 <footer>Obsidian Tangled · <a href="https://www.instagram.com/obsidian.tangled" style="color:inherit">@obsidian.tangled</a><br>As an Amazon Associate I earn from qualifying purchases.</footer>
 
-<script>
-/* EDIT HERE: replace name, image (photo URL or leave "") and url (your Amazon affiliate link) for each dress. */
-var HUB_URL = "./"; /* link to your dress hub page; "./" works if both pages are in the same repo */
-var SETS = {
-  b: [{n:"Dress name 1", i:"", u:"#"}, {n:"Dress name 2", i:"", u:"#"}, {n:"Dress name 3", i:"", u:"#"}],
-  c: [{n:"Dress name 4", i:"", u:"#"}, {n:"Dress name 5", i:"", u:"#"}, {n:"Dress name 6", i:"", u:"#"}]
-};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-document.querySelectorAll(".edit").forEach(function(el){
-  var items = SETS[el.dataset.set] || [];
-  el.innerHTML = "<h2>" + esc(el.dataset.title) + "</h2><div class=\"grid\">" + items.map(function(p){
-    var pic = p.i ? "<img src=\"" + esc(p.i) + "\" alt=\"" + esc(p.n) + "\" loading=\"lazy\">" : "<div class=\"ph\">Add photo</div>";
-    return "<a class=\"card\" href=\"" + esc(p.u) + "\" target=\"_blank\" rel=\"sponsored noopener\">" + pic + "<b>" + esc(p.n) + "</b></a>";
-  }).join("") + "</div><p class=\"fine\">Affiliate links. As an Amazon Associate I earn from qualifying purchases.</p>";
-});
-document.querySelectorAll(".hub").forEach(function(a){a.href = HUB_URL;});
-var bar = document.getElementById("bar");
-addEventListener("scroll", function(){
-  var h = document.documentElement;
-  bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
-}, {passive:true});
-</script>
+<script src="shared.js"></script>
 </body>
 </html>
